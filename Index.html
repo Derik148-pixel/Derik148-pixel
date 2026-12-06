@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service, Rental & Trade Hub — Final</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1020px; margin: 24px auto; padding: 0 16px; background: #f5f7fa; color: #1f2937; }
+    h1 { margin-bottom: 4px; }
+    .sub { color: #4b5563; margin-top: 0; }
+    .brand-meta { font-size: 13px; color: #0f766e; font-weight: bold; margin-top: 4px; }
+    .panel { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-card { background: #fff; padding: 14px; border-radius: 8px; border-left: 4px solid #0f766e; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .stat-val { font-size: 20px; font-weight: bold; margin-top: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tag { display: inline-block; font-size: 12px; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+    .subtag { display: inline-block; font-size: 11px; background: #f3f4f6; color: #374151; padding: 2px 8px; border-radius: 999px; margin-left: 4px; }
+    .avail-pill { display: inline-block; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+    .Available { background: #dcfce7; color: #166534; }
+    .Busy { background: #fee2e2; color: #991b1b; }
+    .provider-line { font-size: 12px; color: #334155; margin-bottom: 8px; }
+    .rate { font-weight: bold; color: #0f766e; margin: 6px 0 8px; font-size: 14px; }
+    input, select, button { padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px; }
+    button { background: #0f766e; color: #fff; border: none; cursor: pointer; }
+    button:hover { background: #115e59; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-sm { padding: 4px 8px; font-size: 12px; background: #334155; }
+    .btn-secondary { background: #475569; }
+    .btn-secondary:hover { background: #334155; }
+    .btn-whatsapp { background: #15803d; }
+    .btn-whatsapp:hover { background: #166534; }
+    .btn-dispatch-wa { background: #047857; }
+    .btn-dispatch-wa:hover { background: #065f46; }
+    .btn-provider-wa { background: #0f766e; }
+    .btn-provider-wa:hover { background: #115e59; }
+    .btn-cancel { background: #dc2626; }
+    .btn-cancel:hover { background: #b91c1c; }
+    .tab-btn { background: #e2e8f0; color: #1e293b; font-weight: bold; }
+    .tab-btn.active { background: #0f766e; color: #fff; }
+    .filter-pill-btn { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; font-size: 12px; padding: 5px 10px; }
+    .filter-pill-btn.active { background: #fef3c7; color: #92400e; border-color: #f59e0b; font-weight: bold; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .req-item { border-bottom: 1px solid #e5e7eb; padding: 10px 0; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+    .Pending { background: #fef3c7; color: #92400e; }
+    .Confirmed { background: #dbeafe; color: #1e40af; }
+    .Completed { background: #dcfce7; color: #166534; }
+    .sync-pill { font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; }
+    .sync-pill.cloud { background: #dcfce7; color: #166534; }
+    .operator-only { display: none; }
+    body.operator-mode .operator-only { display: block; }
+    body.operator-mode .operator-only-inline { display: inline-flex; }
+    .operator-only-inline { display: none; }
+    .edit-stack { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 10px; }
+    .edit-stack input, .edit-stack select { width: 100%; box-sizing: border-box; padding: 6px 8px; font-size: 13px; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); justify-content: center; align-items: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 10px; max-width: 480px; width: 100%; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .field label { font-size: 13px; font-weight: bold; color: #374151; }
+    .receipt-box { border: 1px dashed #94a3b8; border-radius: 8px; padding: 14px; background: #f8fafc; font-size: 14px; line-height: 1.5; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+
+    @media print {
+      body { background: #fff; margin: 0; padding: 0; }
+      body > :not(#receiptModal) { display: none !important; }
+      #receiptModal.open { position: static; display: block; background: none; padding: 0; }
+      .modal { box-shadow: none; max-width: 100%; border: none; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="between" style="margin-bottom: 12px;">
+    <div>
+      <h1 id="brandTitle" style="margin: 0;">Service, Rental & Trade Hub</h1>
+      <p id="modeSubtitle" class="sub" style="margin: 4px 0 0;">Customer View — browse services, rentals & place requests.</p>
+      <div id="brandDispatchLine" class="brand-meta"></div>
+    </div>
+    <div class="row">
+      <select id="currencySelect" title="Display currency" onchange="setCurrency(this.value)">
+        <option value="ETB">ETB</option>
+        <option value="USD">USD</option>
+      </select>
+      <span id="syncStatus" class="sync-pill">Local Only</span>
+      <button id="tabCustomer" class="tab-btn active" onclick="setMode('customer')">Customer View</button>
+      <button id="tabOperator" class="tab-btn" onclick="requestOperatorMode()">Operator View</button>
+      <span class="operator-only-inline row">
+        <button class="btn-secondary" onclick="lockOperatorMode()">Lock</button>
+        <button class="btn-secondary" onclick="refreshFromCloud()">Sync Now</button>
+        <button class="btn-secondary" onclick="exportCSV()">Export CSV</button>
+        <button class="btn-secondary" onclick="exportBackup()">Export JSON</button>
+        <button class="btn-secondary" onclick="document.getElementById('importFile').click()">Import JSON</button>
+        <input id="importFile" type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        <button class="btn-cancel" onclick="resetDemoData()">Reset Demo</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- Operator Branding, Cloud & Security Settings -->
+  <div class="panel operator-only">
+    <div class="between" style="margin-bottom: 8px;">
+      <strong>Business Branding & Dispatch Contact</strong>
+      <span style="font-size: 12px; color: #64748b;">Shown in header, dispatch messages & printable receipts</span>
+    </div>
+    <div class="row" style="margin-bottom: 14px;">
+      <input id="brandNameInput" type="text" placeholder="Business / Hub Name" style="flex: 1; min-width: 190px;" />
+      <input id="brandPhoneInput" type="text" placeholder="Dispatch Phone / WhatsApp" style="flex: 1; min-width: 170px;" />
+      <input id="brandAreaInput" type="text" placeholder="Service Area (e.g., City / Zone)" style="flex: 1; min-width: 170px;" />
+      <button onclick="saveBranding()">Save Branding</button>
+    </div>
+
+    <div class="between" style="margin-bottom: 8px;">
+      <strong>Cloud Sync & Operator PIN Settings</strong>
+      <span style="font-size: 12px; color: #64748b;">Tables expected: <code>listings</code> & <code>requests</code> (<code>id</code> bigint PK, <code>data</code> jsonb)</span>
+    </div>
+    <div class="row" style="margin-bottom: 10px;">
+      <input id="cloudUrl" type="text" placeholder="Supabase Project URL (https://xxxx.supabase.co)" style="flex: 1; min-width: 240px;" />
+      <input id="cloudKey" type="password" placeholder="Public anon key" style="flex: 1; min-width: 200px;" />
+      <button onclick="saveCloudConfig()">Save & Sync</button>
+    </div>
+    <div class="row">
+      <input id="newPinInput" type="password" inputmode="numeric" placeholder="New Operator PIN (min 4 digits)" style="width: 230px;" />
+      <button class="btn-secondary" onclick="updateOperatorPin()">Update PIN</button>
+      <span style="font-size: 12px; color: #64748b;">Default PIN on first load: <code>1234</code></span>
+    </div>
+  </div>
+
+  <!-- Operator Summary Stats -->
+  <div class="stats operator-only">
+    <div class="stat-card">
+      <div>Active Listings</div>
+      <div id="statListings" class="stat-val">0</div>
+    </div>
+    <div class="stat-card">
+      <div>Pending Requests</div>
+      <div id="statPending" class="stat-val">0</div>
+    </div>
+    <div class="stat-card">
+      <div>Confirmed / Completed Value</div>
+      <div id="statRevenue" class="stat-val">0</div>
+    </div>
+  </div>
+
+  <!-- Search & Filter Bar -->
+  <div class="panel row">
+    <input id="searchBox" type="text" placeholder="Search (e.g., Isuzu, plumber, pharmacy, maid...)" oninput="renderListings()" style="flex: 1; min-width: 200px;" />
+    <select id="filterCategory" onchange="updateSubFilter(); renderListings();">
+      <option value="All">All Sectors</option>
+      <option value="Hospitality">Hotels & Pensions</option>
+      <option value="Retail & Health">Pharmacy, Supermarket & Boutique</option>
+      <option value="Auto & Workshop">Vehicle Spare Parts & Workshop</option>
+      <option value="Transport & Machinery">Transport & Construction Machinery</option>
+      <option value="Construction & Events">Construction Company & Event Organisers</option>
+      <option value="Labour & Agents">Labour Agents & Skilled/Unskilled Workers</option>
+    </select>
+    <select id="filterSubType" onchange="renderListings()">
+      <option value="All">All Sub-Types</option>
+    </select>
+    <select id="filterAvailability" onchange="renderListings()">
+      <option value="All">All Availability</option>
+      <option value="Available">Available Only</option>
+      <option value="Busy">Busy Only</option>
+    </select>
+  </div>
+
+  <!-- Operator Add New Listing -->
+  <div class="panel operator-only">
+    <strong>Add New Listing / Provider</strong>
+    <div class="row" style="margin-top: 10px;">
+      <select id="newCategory" onchange="populateNewSubTypes()"></select>
+      <select id="newSubType"></select>
+      <select id="newAvailability">
+        <option value="Available">Available</option>
+        <option value="Busy">Busy</option>
+      </select>
+      <input id="newTitle" type="text" placeholder="Business or Provider Name" />
+      <input id="newContact" type="text" placeholder="Provider Phone / Contact" style="width: 175px;" />
+      <input id="newRate" type="number" min="0" step="any" placeholder="Unit Rate" style="width: 120px;" />
+      <input id="newUnit" type="text" placeholder="Unit (day, trip...)" style="width: 120px;" />
+      <input id="newDetail" type="text" placeholder="Location or details" style="flex: 1; min-width: 160px;" />
+      <button onclick="addListing()">Add</button>
+    </div>
+  </div>
+
+  <!-- Listings Grid -->
+  <div id="listings" class="grid"></div>
+
+  <!-- Requests & Dispatch Log -->
+  <div class="panel" style="margin-top: 20px;">
+    <div class="between">
+      <strong id="requestsHeading">Submitted Requests</strong>
+      <div class="row" style="flex: 1; justify-content: flex-end; min-width: 240px;">
+        <input id="reqSearchBox" type="text" placeholder="Filter requests by client, phone, listing or ref..." oninput="renderRequests()" style="flex: 1; min-width: 210px; max-width: 340px;" />
+        <button id="pendingQuickBtn" class="filter-pill-btn" onclick="togglePendingQuickFilter()">Pending Only</button>
+        <select id="filterReqStatus" onchange="syncPendingQuickBtn(); renderRequests();">
+          <option value="All">All Statuses</option>
+          <option value="Pending">Pending Only</option>
+          <option value="Confirmed">Confirmed Only</option>
+          <option value="Completed">Completed Only</option>
+        </select>
+      </div>
+    </div>
+    <div id="requestsLog" style="margin-top: 8px;"></div>
+  </div>
+
+  <!-- PIN Unlock Modal -->
+  <div id="pinModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin-top: 0;">Unlock Operator View</h3>
+      <p style="color: #4b5563; font-size: 13px; margin-top: -4px;">Enter your Operator PIN to manage listings, revenue, and request statuses.</p>
+      <div class="field">
+        <label for="pinEntry">Operator PIN</label>
+        <input id="pinEntry" type="password" inputmode="numeric" placeholder="Enter PIN" onkeydown="if (event.key === 'Enter') verifyOperatorPin();" />
+      </div>
+      <div class="row" style="justify-content: flex-end;">
+        <button class="btn-sm btn-cancel" onclick="closePinModal()">Cancel</button>
+        <button onclick="verifyOperatorPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle" style="margin-top: 0;">Create Booking / Order</h3>
+      <p id="modalSubtitle" style="color: #4b5563; font-size: 13px; margin-top: -6px;"></p>
+
+      <div class="field">
+        <label for="clientName">Client / Requester Name</label>
+        <input id="clientName" type="text" placeholder="Full name or company" />
+      </div>
+      <div class="field">
+        <label for="clientPhone">Phone / Contact</label>
+        <input id="clientPhone" type="text" placeholder="Phone number" />
+      </div>
+      <div class="row" style="margin-bottom: 12px;">
+        <div class="field" style="flex: 1; margin-bottom: 0;">
+          <label for="bookingQty">Quantity / Days / Trips</label>
+          <input id="bookingQty" type="number" min="1" value="1" oninput="updateModalTotal()" />
+        </div>
+        <div class="field" style="flex: 1; margin-bottom: 0;">
+          <label for="bookingRate">Rate per Unit (<span class="currency-label">ETB</span>)</label>
+          <input id="bookingRate" type="number" min="0" step="any" value="0" oninput="updateModalTotal()" />
+        </div>
+      </div>
+      <div class="field">
+        <label id="extraFieldLabel" for="bookingExtra">Location / Route / Specification</label>
+        <input id="bookingExtra" type="text" placeholder="Details for this request" />
+      </div>
+      <div class="field">
+        <label for="bookingDate">Start Date / Schedule Notes</label>
+        <input id="bookingDate" type="text" placeholder="e.g., Tomorrow 8:00 AM" />
+      </div>
+
+      <p style="font-weight: bold; margin: 12px 0;">Estimated Total: <span id="modalTotal">0</span> <span class="currency-label">ETB</span></p>
+
+      <div class="row" style="justify-content: flex-end;">
+        <button class="btn-sm btn-cancel" onclick="closeModal()">Cancel</button>
+        <button onclick="submitBooking()">Save Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="receiptModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin-top: 0;">Booking / Order Slip</h3>
+      <div id="receiptContent" class="receipt-box"></div>
+      <div class="row no-print" style="justify-content: flex-end; margin-top: 14px;">
+        <button id="receiptCopyBtn" class="btn-sm btn-secondary" onclick="copyReceiptSummary()">Copy Summary</button>
+        <button class="btn-sm btn-whatsapp" onclick="shareReceiptWhatsApp()">WhatsApp</button>
+        <button class="btn-sm btn-dispatch-wa" onclick="shareReceiptDispatchWhatsApp()">Dispatch WA</button>
+        <button class="btn-sm btn-provider-wa" onclick="shareReceiptProviderWhatsApp()">Provider WA</button>
+        <button class="btn-sm btn-secondary" onclick="closeReceiptModal()">Close</button>
+        <button class="btn-sm" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "hub_final_data";
+    const CONFIG_KEY = "hub_final_cloud_config";
+    const PIN_KEY = "hub_final_operator_pin";
+    const CURRENCY_KEY = "hub_final_currency";
+    const BRANDING_KEY = "hub_final_branding";
+    let activeListingId = null;
+    let activeReceiptReqId = null;
+    let editingListingId = null;
+    let currentMode = "customer";
+    let isOperatorUnlocked = false;
+    let currency = localStorage.getItem(CURRENCY_KEY) || "ETB";
+    let branding = JSON.parse(localStorage.getItem(BRANDING_KEY) || "null") || {
+      name: "Service, Rental & Trade Hub",
+      phone: "",
+      area: ""
+    };
+    let cloudConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || "null") || { url: "", key: "" };
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function buildDispatchSummaryText(r) {
+      const lines = [
+        branding.name || "Service, Rental & Trade Hub",
+        branding.area ? `Service Area: ${branding.area}` : "",
+        branding.phone ? `Dispatch Line: ${branding.phone}` : "",
+        `Ref: HUB-${r.id} | Status: ${r.status}`,
+        `Item/Service: ${r.title} (${r.subType})`,
+        r.providerContact ? `Provider Contact: ${r.providerContact}` : "",
+        `Client: ${r.clientName}${r.clientPhone ? ` (${r.clientPhone})` : ""}`,
+        `Qty: ${r.qty} ${r.unit || "unit"} × ${formatMoney(r.rate)} = ${formatMoney(r.total)}`,
+        r.extra ? `Details: ${r.extra}` : "",
+        r.notes ? `Schedule: ${r.notes}` : ""
+      ].filter(Boolean);
+      return lines.join("\n");
+    }
+
+    function normalizeWhatsAppPhone(raw) {
+      if (!raw) return "";
+      let digits = String(raw).replace(/\D/g, "");
+      if (!digits || digits.length < 7) return "";
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      if (digits.length === 10 && digits.startsWith("0")) {
+        digits = "251" + digits.slice(1);
+      }
+      return digits;
+    }
+
+    function openWhatsAppUrl(phoneRaw, textRaw) {
+      const text = encodeURIComponent(textRaw);
+      const phone = normalizeWhatsAppPhone(phoneRaw);
+      const url = phone
+        ? `https://wa.me/${phone}?text=${text}`
+        : `https://wa.me/?text=${text}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openWhatsAppForRequest(r) {
+      if (!r) return;
+      openWhatsAppUrl(r.clientPhone, buildDispatchSummaryText(r));
+    }
+
+    function openDispatchWhatsAppForRequest(r) {
+      if (!r) return;
+      const dispatchPhone = normalizeWhatsAppPhone(branding.phone);
+      if (!dispatchPhone) {
+        alert("Set a Dispatch Phone / WhatsApp number in Operator View under Business Branding & Dispatch Contact first.");
+        return;
+      }
+      openWhatsAppUrl(dispatchPhone, buildDispatchSummaryText(r));
+    }
+
+    function openProviderWhatsAppForRequest(r) {
+      if (!r) return;
+      const providerPhone = normalizeWhatsAppPhone(r.providerContact);
+      if (!providerPhone) {
+        alert("This listing's Provider Contact does not contain a phone number yet.");
+        return;
+      }
+      openWhatsAppUrl(providerPhone, buildDispatchSummaryText(r));
+    }
+
+    function shareRequestWhatsApp(reqId) {
+      openWhatsAppForRequest(state.requests.find(item => item.id === reqId));
+    }
+
+    function shareRequestDispatchWhatsApp(reqId) {
+      openDispatchWhatsAppForRequest(state.requests.find(item => item.id === reqId));
+    }
+
+    function shareRequestProviderWhatsApp(reqId) {
+      openProviderWhatsAppForRequest(state.requests.find(item => item.id === reqId));
+    }
+
+    function shareReceiptWhatsApp() {
+      if (!activeReceiptReqId) return;
+      openWhatsAppForRequest(state.requests.find(item => item.id === activeReceiptReqId));
+    }
+
+    function shareReceiptDispatchWhatsApp() {
+      if (!activeReceiptReqId) return;
+      openDispatchWhatsAppForRequest(state.requests.find(item => item.id === activeReceiptReqId));
+    }
+
+    function shareReceiptProviderWhatsApp() {
+      if (!activeReceiptReqId) return;
+      openProviderWhatsAppForRequest(state.requests.find(item => item.id === activeReceiptReqId));
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyRequestSummary(reqId, btnEl) {
+      const r = state.requests.find(item => item.id === reqId);
+      if (!r) return;
+      const ok = await copyTextToClipboard(buildDispatchSummaryText(r));
+      if (ok && btnEl) {
+        const prev = btnEl.textContent;
+        btnEl.textContent = "Copied!";
+        setTimeout(() => { btnEl.textContent = prev; }, 1400);
+      } else if (!ok) {
+        alert("Could not copy automatically on this browser.");
+      }
+    }
+
+    async function copyReceiptSummary() {
+      if (!activeReceiptReqId) return;
+      const r = state.requests.find(item => item.id === activeReceiptReqId);
+      if (!r) return;
+      const btn = document.getElementById("receiptCopyBtn");
+      const ok = await copyTextToClipboard(buildDispatchSummaryText(r));
+      if (ok && btn) {
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btnEl.textContent = prev; }, 1400);
+      } else if (!ok) {
+        alert("Could not copy automatically on this browser.");
+      }
+    }
+
+    function renderBranding() {
+      const name = branding.name || "Service, Rental & Trade Hub";
+      document.getElementById("brandTitle").textContent = name;
+      document.title = `${name} — Final`;
+      const parts = [];
+      if (branding.area) parts.push(`Area: ${branding.area}`);
+      if (branding.phone) parts.push(`Dispatch: ${branding.phone}`);
+      document.getElementById("brandDispatchLine").textContent = parts.join("  •  ");
+    }
+
+    function saveBranding() {
+      branding = {
+        name: document.getElementById("brandNameInput").value.trim() || "Service, Rental & Trade Hub",
+        phone: document.getElementById("brandPhoneInput").value.trim(),
+        area: document.getElementById("brandAreaInput").value.trim()
+      };
+      localStorage.setItem(BRANDING_KEY, JSON.stringify(branding));
+      renderBranding();
+      renderRequests();
+      alert("Branding & dispatch details saved.");
+    }
+
+    function formatMoney(amount) {
+      return `${Number(amount || 0).toLocaleString()} ${currency}`;
+    }
+
+    function setCurrency(nextCurrency) {
+      currency = nextCurrency || "ETB";
+      localStorage.setItem(CURRENCY_KEY, currency);
+      document.querySelectorAll(".currency-label").forEach(el => {
+        el.textContent = currency;
+      });
+      updateModalTotal();
+      renderAll();
+    }
+
+    function togglePendingQuickFilter() {
+      const sel = document.getElementById("filterReqStatus");
+      sel.value = sel.value === "Pending" ? "All" : "Pending";
+      syncPendingQuickBtn();
+      renderRequests();
+    }
+
+    function syncPendingQuickBtn() {
+      const isPending = document.getElementById("filterReqStatus").value === "Pending";
+      document.getElementById("pendingQuickBtn").classList.toggle("active", isPending);
+    }
+
+    function getOperatorPin() {
+      return localStorage.getItem(PIN_KEY) || "1234";
+    }
+
+    function updateOperatorPin() {
+      const nextPin = document.getElementById("newPinInput").value.trim();
+      if (nextPin.length < 4) return alert("Please enter a PIN of at least 4 characters.");
+      localStorage.setItem(PIN_KEY, nextPin);
+      document.getElementById("newPinInput").value = "";
+      alert("Operator PIN updated.");
+    }
+
+    function requestOperatorMode() {
+      if (isOperatorUnlocked) {
+        setMode("operator");
+        return;
+      }
+      document.getElementById("pinEntry").value = "";
+      document.getElementById("pinModal").classList.add("open");
+      document.getElementById("pinEntry").focus();
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.remove("open");
+    }
+
+    function verifyOperatorPin() {
+      const entered = document.getElementById("pinEntry").value.trim();
+      if (entered !== getOperatorPin()) {
+        alert("Incorrect PIN.");
+        return;
+      }
+      isOperatorUnlocked = true;
+      closePinModal();
+      setMode("operator");
+    }
+
+    function lockOperatorMode() {
+      isOperatorUnlocked = false;
+      editingListingId = null;
+      setMode("customer");
+    }
+
+    const SECTORS = {
+      "Hospitality": ["Hotel", "Pension"],
+      "Retail & Health": ["Pharmacy", "Supermarket", "Boutique"],
+      "Auto & Workshop": ["Vehicle Spare Parts Shop", "Mechanical / Repair Workshop"],
+      "Transport & Machinery": ["Taxi", "Pickup", "Isuzu Truck", "Construction Machinery"],
+      "Construction & Events": ["Construction Company", "Event Organiser"],
+      "Labour & Agents": ["Private Home Maid", "Plumber", "Electrician", "Skilled Worker", "Unskilled Worker"]
+    };
+
+    const EXTRA_FIELD_PROMPTS = {
+      "Hospitality": { label: "Room Type / Guest Count / Check-in", placeholder: "e.g., 2 guests, non-smoking, early check-in" },
+      "Retail & Health": { label: "Items / Part Number / Size / Rx Notes", placeholder: "e.g., Brake pads, size L, delivery address" },
+      "Auto & Workshop": { label: "Vehicle Make, Model & Issue / Part", placeholder: "e.g., Isuzu FSR 2018, front shock / oil change" },
+      "Transport & Machinery": { label: "Pickup / Drop-off / Site & Driver Option", placeholder: "e.g., From Bole to site, with driver" },
+      "Construction & Events": { label: "Site / Venue Location & Scope", placeholder: "e.g., Plot size, floor/phase, or guest count" },
+      "Labour & Agents": { label: "Work Location & Live-in / Shift Details", placeholder: "e.g., Home address, live-in or daily shift" }
+    };
+
+    function getDefaultData() {
+      return {
+        listings: [
+          { id: 1, category: "Hospitality", subType: "Hotel", availability: "Available", title: "City View Hotel — Deluxe Room", contact: "Front Desk", rate: 3200, unit: "night", detail: "24/7 reception, parking, daily & weekly rates" },
+          { id: 2, category: "Hospitality", subType: "Pension", availability: "Available", title: "Central Guest Pension", contact: "Reception", rate: 1200, unit: "night", detail: "Clean private rooms, budget overnight stays" },
+          { id: 3, category: "Retail & Health", subType: "Pharmacy", availability: "Available", title: "24-Hour Community Pharmacy", contact: "Pharmacy Counter", rate: 450, unit: "order", detail: "Prescription fulfillment & medical supplies" },
+          { id: 4, category: "Retail & Health", subType: "Supermarket", availability: "Available", title: "FreshMart Supermarket", contact: "Order Desk", rate: 1500, unit: "basket", detail: "Groceries, household goods, bulk delivery" },
+          { id: 5, category: "Retail & Health", subType: "Boutique", availability: "Available", title: "Urban Style Boutique", contact: "Store Manager", rate: 1800, unit: "item", detail: "Men's & women's wear, shoes, accessories" },
+          { id: 6, category: "Auto & Workshop", subType: "Vehicle Spare Parts Shop", availability: "Available", title: "AutoCore Spare Parts", contact: "Parts Counter", rate: 2200, unit: "part", detail: "Toyota, Isuzu, Hyundai filters, brakes & sensors" },
+          { id: 7, category: "Auto & Workshop", subType: "Mechanical / Repair Workshop", availability: "Available", title: "ProDrive Heavy & Light Workshop", contact: "Workshop Bay", rate: 3500, unit: "job", detail: "Engine overhaul, welding, diagnostics" },
+          { id: 8, category: "Transport & Machinery", subType: "Isuzu Truck", availability: "Available", title: "Isuzu FSR Cargo Rental", contact: "Fleet Dispatch", rate: 6500, unit: "trip", detail: "With driver • Per-trip or daily haulage" },
+          { id: 9, category: "Transport & Machinery", subType: "Pickup", availability: "Available", title: "Double-Cab Pickup Rental", contact: "Fleet Dispatch", rate: 3000, unit: "day", detail: "Site delivery & light cargo transport" },
+          { id: 10, category: "Transport & Machinery", subType: "Taxi", availability: "Available", title: "City Metered Taxi Dispatch", contact: "Taxi Stand", rate: 800, unit: "trip", detail: "Airport transfers & hourly city errands" },
+          { id: 11, category: "Transport & Machinery", subType: "Construction Machinery", availability: "Available", title: "Excavator & Loader Rental", contact: "Heavy Ops", rate: 12000, unit: "day", detail: "Dry or wet lease • Daily/monthly site hire" },
+          { id: 12, category: "Construction & Events", subType: "Construction Company", availability: "Available", title: "Apex Building & Civil Contractors", contact: "Site Coordinator", rate: 25000, unit: "phase", detail: "Excavation, concrete, steel & finishing works" },
+          { id: 13, category: "Construction & Events", subType: "Event Organiser", availability: "Available", title: "GrandStage Event Organisers", contact: "Events Desk", rate: 18000, unit: "event", detail: "Tents, sound systems, stage & catering setup" },
+          { id: 14, category: "Labour & Agents", subType: "Private Home Maid", availability: "Available", title: "Vetted Home Maid Agency", contact: "Placement Agent", rate: 5000, unit: "month", detail: "Live-in or daily housekeeping & childcare" },
+          { id: 15, category: "Labour & Agents", subType: "Plumber", availability: "Available", title: "Certified On-Call Plumber", contact: "Trades Desk", rate: 1500, unit: "day", detail: "Pipe installation, leak repair, pump setup" },
+          { id: 16, category: "Labour & Agents", subType: "Electrician", availability: "Available", title: "Licensed Industrial & Home Electrician", contact: "Trades Desk", rate: 1800, unit: "day", detail: "3-phase panels, wiring & fault troubleshooting" },
+          { id: 17, category: "Labour & Agents", subType: "Skilled Worker", availability: "Available", title: "Masons, Carpenters & Welders Pool", contact: "Crew Lead", rate: 1400, unit: "day", detail: "Verified tradespeople by daily rate or contract" },
+          { id: 18, category: "Labour & Agents", subType: "Unskilled Worker", availability: "Available", title: "General Site & Loading Labourers", contact: "Crew Lead", rate: 650, unit: "day", detail: "Same-day crew dispatch for loading & site prep" }
+        ],
+        requests: []
+      };
+    }
+
+    function hasCloud() {
+      return Boolean(cloudConfig.url && cloudConfig.key);
+    }
+
+    function setSyncBadge(text, isCloud) {
+      const el = document.getElementById("syncStatus");
+      el.textContent = text;
+      el.classList.toggle("cloud", Boolean(isCloud));
+    }
+
+    function cloudHeaders() {
+      return {
+        apikey: cloudConfig.key,
+        Authorization: `Bearer ${cloudConfig.key}`,
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates,return=representation"
+      };
+    }
+
+    async function cloudUpsertRow(table, record) {
+      if (!hasCloud()) return;
+      const res = await fetch(`${cloudConfig.url}/rest/v1/${table}?on_conflict=id`, {
+        method: "POST",
+        headers: cloudHeaders(),
+        body: JSON.stringify({ id: record.id, data: record })
+      });
+      if (!res.ok) throw new Error(`${table} upsert HTTP ${res.status}`);
+    }
+
+    async function cloudDeleteRow(table, id) {
+      if (!hasCloud()) return;
+      const res = await fetch(`${cloudConfig.url}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: cloudHeaders()
+      });
+      if (!res.ok) throw new Error(`${table} delete HTTP ${res.status}`);
+    }
+
+    async function refreshFromCloud() {
+      if (!hasCloud()) {
+        setSyncBadge("Local Only", false);
+        return;
+      }
+      setSyncBadge("Syncing...", true);
+      try {
+        const [lRes, rRes] = await Promise.all([
+          fetch(`${cloudConfig.url}/rest/v1/listings?select=id,data`, { headers: cloudHeaders() }),
+          fetch(`${cloudConfig.url}/rest/v1/requests?select=id,data`, { headers: cloudHeaders() })
+        ]);
+        if (!lRes.ok || !rRes.ok) throw new Error(`HTTP ${lRes.status}/${rRes.status}`);
+        const lRows = await lRes.json();
+        const rRows = await rRes.json();
+        if (Array.isArray(lRows) && lRows.length) {
+          state.listings = lRows.map(row => ({ availability: "Available", contact: "", ...row.data })).filter(Boolean);
+        }
+        if (Array.isArray(rRows)) {
+          state.requests = rRows.map(row => row.data).filter(Boolean);
+        }
+        saveLocalOnly(state);
+        setSyncBadge("Cloud Synced", true);
+        renderAll();
+      } catch (err) {
+        console.warn("Cloud sync error:", err);
+        setSyncBadge("Cloud Error (Local Saved)", false);
+      }
+    }
+
+    function saveCloudConfig() {
+      cloudConfig = {
+        url: document.getElementById("cloudUrl").value.trim().replace(/\/+$/, ""),
+        key: document.getElementById("cloudKey").value.trim()
+      };
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(cloudConfig));
+      refreshFromCloud();
+    }
+
+    function loadLocalState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return getDefaultData();
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.listings) && Array.isArray(parsed.requests)) {
+          parsed.listings = parsed.listings.map(l => ({ availability: "Available", contact: "", ...l }));
+          return parsed;
+        }
+      } catch (e) {
+        console.warn("Corrupted localStorage data, falling back to defaults.");
+      }
+      return getDefaultData();
+    }
+
+    function saveLocalOnly(s) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+    }
+
+    let state = loadLocalState();
+
+    async function toggleListingAvailability(id) {
+      if (!isOperatorUnlocked) return;
+      const item = state.listings.find(l => l.id === id);
+      if (!item) return;
+      item.availability = item.availability === "Busy" ? "Available" : "Busy";
+      saveLocalOnly(state);
+      renderAll();
+
+      if (hasCloud()) {
+        try {
+          await cloudUpsertRow("listings", item);
+          setSyncBadge("Cloud Synced", true);
+        } catch (e) {
+          setSyncBadge("Cloud Error (Local Saved)", false);
+        }
+      }
+    }
+
+    function startEditListing(id) {
+      if (!isOperatorUnlocked) return;
+      editingListingId = id;
+      renderListings();
+    }
+
+    function cancelEditListing() {
+      editingListingId = null;
+      renderListings();
+    }
+
+    async function saveEditListing(id) {
+      if (!isOperatorUnlocked) return;
+      const item = state.listings.find(l => l.id === id);
+      if (!item) return;
+
+      const title = document.getElementById(`editTitle-${id}`).value.trim();
+      const contact = document.getElementById(`editContact-${id}`).value.trim();
+      const availability = document.getElementById(`editAvail-${id}`).value;
+      const rate = parseFloat(document.getElementById(`editRate-${id}`).value) || 0;
+      const unit = document.getElementById(`editUnit-${id}`).value.trim() || "unit";
+      const detail = document.getElementById(`editDetail-${id}`).value.trim() || "Available on request";
+
+      if (!title) return alert("Listing title cannot be empty.");
+
+      item.title = title;
+      item.contact = contact;
+      item.availability = availability;
+      item.rate = rate;
+      item.unit = unit;
+      item.detail = detail;
+      editingListingId = null;
+
+      saveLocalOnly(state);
+      renderAll();
+
+      if (hasCloud()) {
+        try {
+          await cloudUpsertRow("listings", item);
+          setSyncBadge("Cloud Synced", true);
+        } catch (e) {
+          setSyncBadge("Cloud Error (Local Saved)", false);
+        }
+      }
+    }
+
+    function openReceipt(reqId) {
+      const r = state.requests.find(item => item.id === reqId);
+      if (!r) return;
+      activeReceiptReqId = reqId;
+      document.getElementById("receiptContent").innerHTML = `
+        <div style="margin-bottom: 8px; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">
+          <div style="font-size: 16px;"><strong>${escapeHtml(branding.name || "Service, Rental & Trade Hub")}</strong></div>
+          ${branding.area ? `<div style="font-size: 12px; color: #475569;">Service Area: ${escapeHtml(branding.area)}</div>` : ""}
+          ${branding.phone ? `<div style="font-size: 12px; color: #475569;">Dispatch Contact: ${escapeHtml(branding.phone)}</div>` : ""}
+        </div>
+        <div><strong>Ref #:</strong> HUB-${escapeHtml(r.id)}</div>
+        <div><strong>Status:</strong> ${escapeHtml(r.status)}</div>
+        <div><strong>Service / Item:</strong> ${escapeHtml(r.title)} (${escapeHtml(r.subType)})</div>
+        ${r.providerContact ? `<div><strong>Provider Contact:</strong> ${escapeHtml(r.providerContact)}</div>` : ""}
+        <div><strong>Client:</strong> ${escapeHtml(r.clientName)}${r.clientPhone ? ` — ${escapeHtml(r.clientPhone)}` : ""}</div>
+        <div><strong>Quantity:</strong> ${escapeHtml(r.qty)} ${escapeHtml(r.unit || "unit")} × ${escapeHtml(formatMoney(r.rate))}</div>
+        <div><strong>Total:</strong> <strong>${escapeHtml(formatMoney(r.total))}</strong></div>
+        ${r.extra ? `<div><strong>Details:</strong> ${escapeHtml(r.extra)}</div>` : ""}
+        ${r.notes ? `<div><strong>Schedule:</strong> ${escapeHtml(r.notes)}</div>` : ""}
+        <div style="color:#64748b; font-size:12px; margin-top:6px;">Logged: ${escapeHtml(r.time)}</div>
+      `;
+      document.getElementById("receiptModal").classList.add("open");
+    }
+
+    function closeReceiptModal() {
+      activeReceiptReqId = null;
+      document.getElementById("receiptModal").classList.remove("open");
+    }
+
+    function csvEscape(val) {
+      const str = String(val ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function exportCSV() {
+      const headers = ["ID", "Status", "Currency", "Listing", "SubType", "ProviderContact", "Client", "Phone", "Qty", "Rate", "Total", "SectorDetails", "ScheduleNotes", "CreatedAt"];
+      const rows = state.requests.map(r => [
+        r.id, r.status, currency, r.title, r.subType, r.providerContact || "", r.clientName, r.clientPhone,
+        r.qty, r.rate, r.total, r.extra || "", r.notes || "", r.time
+      ].map(csvEscape).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hub-requests-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportBackup() {
+      const payload = { exportedAt: new Date().toISOString(), currency, branding, data: state };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incoming = parsed.data ? parsed.data : parsed;
+          if (!Array.isArray(incoming.listings) || !Array.isArray(incoming.requests)) {
+            throw new Error("Invalid backup structure.");
+          }
+          state = {
+            listings: incoming.listings.map(l => ({ availability: "Available", contact: "", ...l })),
+            requests: incoming.requests
+          };
+          if (parsed.currency) {
+            currency = parsed.currency;
+            localStorage.setItem(CURRENCY_KEY, currency);
+            document.getElementById("currencySelect").value = currency;
+            document.querySelectorAll(".currency-label").forEach(el => { el.textContent = currency; });
+          }
+          if (parsed.branding && typeof parsed.branding === "object") {
+            branding = {
+              name: parsed.branding.name || "Service, Rental & Trade Hub",
+              phone: parsed.branding.phone || "",
+              area: parsed.branding.area || ""
+            };
+            localStorage.setItem(BRANDING_KEY, JSON.stringify(branding));
+            document.getElementById("brandNameInput").value = branding.name;
+            document.getElementById("brandPhoneInput").value = branding.phone;
+            document.getElementById("brandAreaInput").value = branding.area;
+            renderBranding();
+          }
+          saveLocalOnly(state);
+          if (hasCloud()) {
+            await Promise.all([
+              ...state.listings.map(item => cloudUpsertRow("listings", item)),
+              ...state.requests.map(req => cloudUpsertRow("requests", req))
+            ]);
+          }
+          renderAll();
+          alert("Backup restored successfully!");
+        } catch (err) {
+          alert("Could not import file: " + err.message);
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      if (!confirm("Reset local listings and requests back to starter demo data?")) return;
+      state = getDefaultData();
+      saveLocalOnly(state);
+      renderAll();
+    }
+
+    function setMode(mode) {
+      currentMode = (mode === "operator" && isOperatorUnlocked) ? "operator" : "customer";
+      const isOperator = currentMode === "operator";
+      document.body.classList.toggle("operator-mode", isOperator);
+      document.getElementById("tabCustomer").classList.toggle("active", !isOperator);
+      document.getElementById("tabOperator").classList.toggle("active", isOperator);
+      document.getElementById("modeSubtitle").textContent = isOperator
+        ? "Operator View — full management, pricing & dispatch control."
+        : "Customer View — browse services, rentals & place requests.";
+      document.getElementById("requestsHeading").textContent = isOperator
+        ? "Bookings, Orders & Dispatch Requests"
+        : "Submitted Requests";
+      renderAll();
+    }
+
+    function initSelectors() {
+      document.getElementById("brandNameInput").value = branding.name || "";
+      document.getElementById("brandPhoneInput").value = branding.phone || "";
+      document.getElementById("brandAreaInput").value = branding.area || "";
+      renderBranding();
+      document.getElementById("currencySelect").value = currency;
+      document.querySelectorAll(".currency-label").forEach(el => { el.textContent = currency; });
+      document.getElementById("cloudUrl").value = cloudConfig.url || "";
+      document.getElementById("cloudKey").value = cloudConfig.key || "";
+      const newCat = document.getElementById("newCategory");
+      newCat.innerHTML = Object.keys(SECTORS).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      populateNewSubTypes();
+      updateSubFilter();
+      syncPendingQuickBtn();
+    }
+
+    function populateNewSubTypes() {
+      const cat = document.getElementById("newCategory").value;
+      const newSub = document.getElementById("newSubType");
+      newSub.innerHTML = SECTORS[cat].map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+    }
+
+    function updateSubFilter() {
+      const cat = document.getElementById("filterCategory").value;
+      const subFilter = document.getElementById("filterSubType");
+      if (cat === "All") {
+        subFilter.innerHTML = `<option value="All">All Sub-Types</option>`;
+        return;
+      }
+      subFilter.innerHTML = `<option value="All">All in ${escapeHtml(cat)}</option>` +
+        SECTORS[cat].map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+    }
+
+    async function addListing() {
+      if (!isOperatorUnlocked) return;
+      const category = document.getElementById("newCategory").value;
+      const subType = document.getElementById("newSubType").value;
+      const availability = document.getElementById("newAvailability").value || "Available";
+      const title = document.getElementById("newTitle").value.trim();
+      const contact = document.getElementById("newContact").value.trim();
+      const rate = parseFloat(document.getElementById("newRate").value) || 0;
+      const unit = document.getElementById("newUnit").value.trim() || "unit";
+      const detail = document.getElementById("newDetail").value.trim() || "Available on request";
+      if (!title) return alert("Please enter a business or provider name.");
+
+      const newItem = { id: Date.now(), category, subType, availability, title, contact, rate, unit, detail };
+      state.listings.unshift(newItem);
+      saveLocalOnly(state);
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newContact").value = "";
+      document.getElementById("newRate").value = "";
+      document.getElementById("newUnit").value = "";
+      document.getElementById("newDetail").value = "";
+      renderAll();
+
+      if (hasCloud()) {
+        try {
+          await cloudUpsertRow("listings", newItem);
+          setSyncBadge("Cloud Synced", true);
+        } catch (e) {
+          setSyncBadge("Cloud Error (Local Saved)", false);
+        }
+      }
+    }
+
+    async function deleteListing(id) {
+      if (!isOperatorUnlocked || !confirm("Remove this listing?")) return;
+      if (editingListingId === id) editingListingId = null;
+      state.listings = state.listings.filter(l => l.id !== id);
+      saveLocalOnly(state);
+      renderAll();
+
+      if (hasCloud()) {
+        try {
+          await cloudDeleteRow("listings", id);
+          setSyncBadge("Cloud Synced", true);
+        } catch (e) {
+          setSyncBadge("Cloud Error (Local Saved)", false);
+        }
+      }
+    }
+
+    function openBookingModal(listingId) {
+      const item = state.listings.find(l => l.id === listingId);
+      if (!item || item.availability === "Busy") return;
+      activeListingId = listingId;
+      const promptCfg = EXTRA_FIELD_PROMPTS[item.category] || {
+        label: "Location / Specification",
+        placeholder: "Enter details"
+      };
+      document.getElementById("modalTitle").textContent = `Book / Order: ${item.title}`;
+      document.getElementById("modalSubtitle").textContent = `${item.category} • ${item.subType} (per ${item.unit})${item.contact ? ` • ${item.contact}` : ""}`;
+      document.getElementById("extraFieldLabel").textContent = promptCfg.label;
+      document.getElementById("bookingExtra").placeholder = promptCfg.placeholder;
+      document.getElementById("clientName").value = "";
+      document.getElementById("clientPhone").value = "";
+      document.getElementById("bookingQty").value = 1;
+      document.getElementById("bookingRate").value = item.rate || 0;
+      document.getElementById("bookingExtra").value = "";
+      document.getElementById("bookingDate").value = branding.area ? `Area: ${branding.area}` : "";
+      updateModalTotal();
+      document.getElementById("bookingModal").classList.add("open");
+    }
+
+    function closeModal() {
+      activeListingId = null;
+      document.getElementById("bookingModal").classList.remove("open");
+    }
+
+    function updateModalTotal() {
+      const qty = parseFloat(document.getElementById("bookingQty").value) || 0;
+      const rate = parseFloat(document.getElementById("bookingRate").value) || 0;
+      document.getElementById("modalTotal").textContent = (qty * rate).toLocaleString();
+    }
+
+    async function submitBooking() {
+      const item = state.listings.find(l => l.id === activeListingId);
+      if (!item) return;
+      const clientName = document.getElementById("clientName").value.trim();
+      const clientPhone = document.getElementById("clientPhone").value.trim();
+      const qty = parseFloat(document.getElementById("bookingQty").value) || 1;
+      const rate = parseFloat(document.getElementById("bookingRate").value) || 0;
+      const extra = document.getElementById("bookingExtra").value.trim();
+      const notes = document.getElementById("bookingDate").value.trim();
+
+      if (!clientName) return alert("Please enter a client or requester name.");
+
+      const newReq = {
+        id: Date.now(),
+        title: item.title,
+        subType: item.subType,
+        providerContact: item.contact || "",
+        unit: item.unit,
+        clientName,
+        clientPhone,
+        qty,
+        rate,
+        total: qty * rate,
+        extra,
+        notes,
+        status: "Pending",
+        time: new Date().toLocaleString()
+      };
+      state.requests.unshift(newReq);
+      saveLocalOnly(state);
+      closeModal();
+      renderAll();
+
+      if (hasCloud()) {
+        try {
+          await cloudUpsertRow("requests", newReq);
+          setSyncBadge("Cloud Synced", true);
+        } catch (e) {
+          setSyncBadge("Cloud Error (Local Saved)", false);
+        }
+      }
+    }
+
+    async function cycleStatus(reqId) {
+      if (!isOperatorUnlocked) return;
+      const order = ["Pending", "Confirmed", "Completed"];
+      const req = state.requests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = order[(order.indexOf(req.status) + 1) % order.length];
+      saveLocalOnly(state);
+      renderAll();
+
+      if (hasCloud()) {
+        try {
+          await cloudUpsertRow("requests", req);
+          setSyncBadge("Cloud Synced", true);
+        } catch (e) {
+          setSyncBadge("Cloud Error (Local Saved)", false);
+        }
+      }
+    }
+
+    async function deleteRequest(reqId) {
+      if (!isOperatorUnlocked || !confirm("Delete this request record?")) return;
+      state.requests = state.requests.filter(r => r.id !== reqId);
+      saveLocalOnly(state);
+      renderAll();
+
+      if (hasCloud()) {
+        try {
+          await cloudDeleteRow("requests", reqId);
+          setSyncBadge("Cloud Synced", true);
+        } catch (e) {
+          setSyncBadge("Cloud Error (Local Saved)", false);
+        }
+      }
+    }
+
+    function renderStats() {
+      document.getElementById("statListings").textContent = state.listings.length;
+      const pendingCount = state.requests.filter(r => r.status === "Pending").length;
+      document.getElementById("statPending").textContent = pendingCount;
+      const bookedValue = state.requests
+        .filter(r => r.status === "Confirmed" || r.status === "Completed")
+        .reduce((sum, r) => sum + (r.total || 0), 0);
+      document.getElementById("statRevenue").textContent = formatMoney(bookedValue);
+    }
+
+    function renderListings() {
+      const query = document.getElementById("searchBox").value.trim().toLowerCase();
+      const catFilter = document.getElementById("filterCategory").value;
+      const subFilter = document.getElementById("filterSubType").value;
+      const availFilter = document.getElementById("filterAvailability").value;
+      const container = document.getElementById("listings");
+      const isOperator = currentMode === "operator" && isOperatorUnlocked;
+
+      const filtered = state.listings.filter(item => {
+        const avail = item.availability || "Available";
+        const matchesCat = catFilter === "All" || item.category === catFilter;
+        const matchesSub = subFilter === "All" || item.subType === subFilter;
+        const matchesAvail = availFilter === "All" || avail === availFilter;
+        const matchesQuery = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.subType.toLowerCase().includes(query) ||
+          (item.contact || "").toLowerCase().includes(query) ||
+          item.detail.toLowerCase().includes(query);
+        return matchesCat && matchesSub && matchesAvail && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="color:#6b7280;">No matching listings found.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isEditing = isOperator && editingListingId === item.id;
+        const avail = item.availability || "Available";
+        const isBusy = avail === "Busy";
+        return `
+          <div class="card">
+            <div>
+              <div class="between" style="margin-bottom: 4px;">
+                <span class="avail-pill ${escapeHtml(avail)}">${escapeHtml(avail)}</span>
+                ${isOperator ? `
+                  <div class="row" style="gap: 4px;">
+                    <button class="btn-sm" title="Toggle availability" onclick="toggleListingAvailability(${item.id})">${isBusy ? "Mark Available" : "Mark Busy"}</button>
+                    <button class="btn-sm btn-secondary" title="Edit listing" onclick="startEditListing(${item.id})">Edit</button>
+                    <button class="btn-sm btn-cancel" title="Remove listing" onclick="deleteListing(${item.id})">×</button>
+                  </div>
+                ` : ""}
+              </div>
+              <div>
+                <span class="tag">${escapeHtml(item.category)}</span>
+                <span class="subtag">${escapeHtml(item.subType)}</span>
+              </div>
+              ${isEditing ? `
+                <div class="edit-stack">
+                  <input id="editTitle-${item.id}" type="text" value="${escapeHtml(item.title)}" placeholder="Title" />
+                  <input id="editContact-${item.id}" type="text" value="${escapeHtml(item.contact || "")}" placeholder="Provider Contact" />
+                  <select id="editAvail-${item.id}">
+                    <option value="Available" ${avail === "Available" ? "selected" : ""}>Available</option>
+                    <option value="Busy" ${avail === "Busy" ? "selected" : ""}>Busy</option>
+                  </select>
+                  <div class="row" style="gap: 6px;">
+                    <input id="editRate-${item.id}" type="number" min="0" step="any" value="${escapeHtml(item.rate || 0)}" placeholder="Rate" style="flex: 1;" />
+                    <input id="editUnit-${item.id}" type="text" value="${escapeHtml(item.unit || "unit")}" placeholder="Unit" style="width: 85px;" />
+                  </div>
+                  <input id="editDetail-${item.id}" type="text" value="${escapeHtml(item.detail)}" placeholder="Details" />
+                  <div class="row" style="justify-content: flex-end; gap: 6px; margin-top: 2px;">
+                    <button class="btn-sm btn-cancel" onclick="cancelEditListing()">Cancel</button>
+                    <button class="btn-sm" onclick="saveEditListing(${item.id})">Save</button>
+                  </div>
+                </div>
+              ` : `
+                <h3 style="margin: 6px 0 4px;">${escapeHtml(item.title)}</h3>
+                ${item.contact ? `<div class="provider-line">Contact: <strong>${escapeHtml(item.contact)}</strong></div>` : ""}
+                <div class="rate">${escapeHtml(formatMoney(item.rate))} / ${escapeHtml(item.unit || "unit")}</div>
+                <p style="margin: 0 0 12px; color: #4b5563; font-size: 14px;">${escapeHtml(item.detail)}</p>
+              `}
+            </div>
+            <button ${isBusy ? "disabled" : ""} onclick="openBookingModal(${item.id})">${isBusy ? "Currently Busy" : "Book / Order"}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRequests() {
+      const log = document.getElementById("requestsLog");
+      const statusFilter = document.getElementById("filterReqStatus").value;
+      const reqQuery = document.getElementById("reqSearchBox").value.trim().toLowerCase();
+      const isOperator = currentMode === "operator" && isOperatorUnlocked;
+      const hasDispatchPhone = Boolean(normalizeWhatsAppPhone(branding.phone));
+      const visible = state.requests.filter(r => {
+        const matchesStatus = statusFilter === "All" || r.status === statusFilter;
+        const matchesQuery = !reqQuery ||
+          (r.clientName || "").toLowerCase().includes(reqQuery) ||
+          (r.clientPhone || "").toLowerCase().includes(reqQuery) ||
+          (r.title || "").toLowerCase().includes(reqQuery) ||
+          (r.subType || "").toLowerCase().includes(reqQuery) ||
+          (r.providerContact || "").toLowerCase().includes(reqQuery) ||
+          (r.extra || "").toLowerCase().includes(reqQuery) ||
+          `hub-${r.id}`.includes(reqQuery);
+        return matchesStatus && matchesQuery;
+      });
+
+      if (!visible.length) {
+        log.innerHTML = "<p style='color:#6b7280;'>No matching requests logged yet.</p>";
+        return;
+      }
+      log.innerHTML = visible.map(r => {
+        const hasProviderPhone = Boolean(normalizeWhatsAppPhone(r.providerContact));
+        return `
+        <div class="req-item">
+          <div>
+            <strong>${escapeHtml(r.title)}</strong> <span class="subtag">${escapeHtml(r.subType)}</span><br/>
+            <span>Client: <strong>${escapeHtml(r.clientName)}</strong>${r.clientPhone ? ` (${escapeHtml(r.clientPhone)})` : ""}${r.providerContact ? ` • Provider: <em>${escapeHtml(r.providerContact)}</em>` : ""}</span><br/>
+            <span>${escapeHtml(r.qty)} × ${escapeHtml(formatMoney(r.rate))} = <strong>${escapeHtml(formatMoney(r.total))}</strong></span>
+            ${r.extra ? `<br/><span>Details: <em>${escapeHtml(r.extra)}</em></span>` : ""}
+            ${r.notes ? `<span> • Schedule: <em>${escapeHtml(r.notes)}</em></span>` : ""}
+            <span style="color:#64748b; font-size:12px;"> • ${escapeHtml(r.time)}</span>
+          </div>
+          <div class="row">
+            <span class="badge ${escapeHtml(r.status)}">${escapeHtml(r.status)}</span>
+            <button class="btn-sm btn-secondary" onclick="copyRequestSummary(${r.id}, this)">Copy Summary</button>
+            <button class="btn-sm btn-whatsapp" title="Send summary to client WhatsApp" onclick="shareRequestWhatsApp(${r.id})">WhatsApp</button>
+            <button class="btn-sm btn-dispatch-wa" title="${hasDispatchPhone ? `Send to Dispatch (${escapeHtml(branding.phone)})` : "Set Dispatch Phone in Operator Branding first"}" onclick="shareRequestDispatchWhatsApp(${r.id})">Dispatch WA</button>
+            <button class="btn-sm btn-provider-wa" title="${hasProviderPhone ? `Send to Provider (${escapeHtml(r.providerContact)})` : "Add a phone number in the listing's Provider Contact field"}" onclick="shareRequestProviderWhatsApp(${r.id})">Provider WA</button>
+            <button class="btn-sm btn-secondary" onclick="openReceipt(${r.id})">Receipt</button>
+            ${isOperator ? `
+              <button class="btn-sm" onclick="cycleStatus(${r.id})">Next Status</button>
+              <button class="btn-sm btn-cancel" onclick="deleteRequest(${r.id})">Delete</button>
+            ` : ""}
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderListings();
+      renderRequests();
+    }
+
+    initSelectors();
+    setMode("customer");
+    renderAll();
+    if (hasCloud()) refreshFromCloud();
+  </script>
+</body>
+</html>
